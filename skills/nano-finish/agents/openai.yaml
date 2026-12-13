@@ -1,0 +1,4 @@
+interface:
+  display_name: "Nano Finishing"
+  short_description: "Add Nano captions, master the edit and verify delivery"
+  default_prompt: "Use $nano-finish to add titles and music to Nano renders and verify the local export."

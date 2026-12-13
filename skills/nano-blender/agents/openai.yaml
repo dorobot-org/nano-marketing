@@ -1,0 +1,4 @@
+interface:
+  display_name: "Nano Blender"
+  short_description: "Rig and render ADORA Nano from the supplied URDF"
+  default_prompt: "Use $nano-blender to build and check an ADORA Nano scene in Blender from this kit."

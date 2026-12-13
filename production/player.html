@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<title>AISLE Studio · Nano</title>
+<style>
+:root{color-scheme:dark;--bg:#0a0c0e;--fg:#f7f9fb;--dim:#aeb7c0;--muted:#869099;--line:#2a3036;--hot:#64ffd2;--pad:clamp(24px,5.5vw,92px);--mono:ui-monospace,'SFMono-Regular',Menlo,monospace;font-family:-apple-system,BlinkMacSystemFont,'Helvetica Neue',Arial,sans-serif;font-synthesis:none}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--fg)}
+body{min-height:100vh;min-height:100svh;display:grid;align-content:center;-webkit-font-smoothing:antialiased}
+button,input{font:inherit}
+button,a{border:0;cursor:pointer;color:inherit;background:none;padding:0;text-decoration:none;touch-action:manipulation}
+:focus-visible{outline:2px solid var(--hot);outline-offset:4px}
+svg{vertical-align:middle;flex-shrink:0}
+.shell{width:100%;max-width:1300px;margin:auto;padding:32px var(--pad)}
+header,.wordmark,.clock,.chapter-top,.transport,.save,.length,.music,.toggle,.track,.caption-head,.download,.meta{display:flex;align-items:center}
+header{justify-content:space-between;border-bottom:1px solid var(--line);padding-bottom:21px}
+.wordmark{font-weight:800;letter-spacing:-.055em;font-size:24px;gap:10px}
+.emblem{fill:var(--hot);width:35px;height:24px}
+.series{display:flex;align-items:center;gap:19px}
+.series span{font-size:14px;color:var(--dim);padding-left:19px;border-left:1px solid #43484d;font-weight:500}
+.clock,.kicker,.length,.meta,.chapter-top,.music{font:500 12px/1.35 var(--mono);letter-spacing:.04em}
+.clock,.length,.meta,.music{color:var(--dim)}
+.clock{gap:14px}
+.clock b{height:3px;width:3px;background:var(--muted);border-radius:50%}
+main{display:grid;grid-template-columns:minmax(280px,.86fr) minmax(398px,1fr);justify-content:center;align-items:center;gap:clamp(37px,6vw,90px);padding:clamp(21px,4vh,48px) 0 0}
+.stage{margin:0;display:grid;justify-items:end;align-self:center}
+.device{width:min(100%,calc((100vh - 164px)*.5625));width:min(100%,calc((100svh - 164px)*.5625));min-width:min(100%,315px);isolation:isolate;position:relative;aspect-ratio:9/16;border-radius:14px;overflow:hidden;background:#16191c;box-shadow:0 0 0 1px #282d32,0 18px 45px #0004}
+video{width:100%;height:100%;display:block;object-fit:contain;position:absolute;inset:0}
+#starter{display:flex;justify-content:center;align-items:center;position:absolute;inset:0;width:100%;height:100%;z-index:2}
+#starter:focus-visible{outline-offset:-5px}
+#starter span{display:flex;align-items:center;justify-content:center;gap:10px;background:#0a0c0edb;color:white;border:1px solid #ffffff40;padding:13px 20px 13px 16px;border-radius:51px;font-size:14px;font-weight:600;letter-spacing:-.015em;position:absolute;bottom:15%;backdrop-filter:blur(13px);box-shadow:0 3px 16px #08080832}
+#starter svg{color:var(--hot)}
+#starter:hover span{background:#0a0c0e;border-color:var(--hot)}
+[hidden]{display:none!important}
+.side{max-width:537px}
+.chapter-top,.caption-head{justify-content:space-between}
+.kicker,.chapter-top strong{font:600 11px/1.4 var(--mono);letter-spacing:.12em;text-transform:uppercase}
+.chapter-top strong{color:var(--hot)}
+.toggle{color:var(--dim);letter-spacing:0;cursor:pointer;gap:9px;font:500 13px/1.2 -apple-system,BlinkMacSystemFont,'Helvetica Neue',Arial,sans-serif;min-height:30px}
+.toggle input{appearance:none;-webkit-appearance:none;cursor:pointer;margin:0;border:0;border-radius:20px;background:#3b4148;display:block;width:32px;height:18px;position:relative}
+.toggle input:checked{background:var(--hot)}
+.toggle input:before{content:"";display:block;position:absolute;background:#eceff4;width:12px;height:12px;left:3px;top:3px;border-radius:50%}
+.toggle input:checked:before{background:#0a1015;left:17px}
+h1{font-weight:710;margin:11px 0 12px;font-size:clamp(30px,3.35vw,51px);line-height:1.07;letter-spacing:-.055em}
+.music{gap:8px;letter-spacing:0}
+.music svg{color:var(--hot)}
+.save{gap:10px;margin:24px 0 22px;flex-wrap:wrap}
+.download,.copy{font-size:14px;font-weight:600;border-radius:8px;line-height:1;gap:8px;letter-spacing:-.01em}
+.download{padding:14px 17px 14px 15px;color:#f2f5f8;background:#1d2328;border:1px solid #30373e}
+.download:first-child{background:var(--hot);color:#07100f;border-color:transparent}
+.download:hover{filter:brightness(1.12)}
+.copy{display:flex;align-items:center;color:var(--hot);background:none;font-size:13px;padding:5px}
+.copy:hover{text-decoration:underline}
+.caption{border-top:1px solid var(--line);padding:16px 0 18px}
+.kicker{color:var(--muted)}
+.post{font-size:15px;font-weight:420;line-height:1.5;color:#d8dfe5;letter-spacing:-.005em;white-space:pre-wrap;margin:7px 0 0;overflow-wrap:anywhere}
+#hashtags{font-size:13px;color:var(--dim);margin-top:7px}
+nav{border-top:1px solid var(--line)}
+.track{width:100%;text-align:left;position:relative;gap:15px;padding:10px 1px;border-bottom:1px solid #22272c}
+.track:hover{background:#ffffff07}
+.num{font:500 12px/1 var(--mono);color:var(--muted)}
+.track img{aspect-ratio:1/1;width:51px;height:51px;border-radius:6px;flex-shrink:0;object-fit:cover;object-position:50% 50%}
+.track strong{font-size:16px;font-weight:560;letter-spacing:-.023em;display:block;line-height:1.35}
+.track small{display:block;font-size:12px;color:var(--muted);margin-top:3px;letter-spacing:.004em}
+.track .length{margin-left:auto;font-size:11px}
+.track[aria-current=true] .num,.track[aria-current=true] strong,.track[aria-current=true] .length{color:var(--hot)}
+.track[aria-current=true] img{outline:1px solid var(--hot);outline-offset:2px}
+.meta{justify-content:space-between;font-size:11px;letter-spacing:.015em;padding-top:15px;gap:15px}
+.meta a{text-decoration:underline;text-underline-offset:3px}
+.meta a:hover{color:var(--hot)}
+#problem{padding:16px;font-size:14px;color:white;background:#2c1613;position:absolute;top:0;z-index:3;margin:0}
+.mobile{display:none}
+@media(min-width:821px) and (max-height:850px){
+ .shell{padding-top:19px;padding-bottom:19px}header{padding-bottom:14px}main{padding-top:20px}.device{width:min(100%,calc((100svh - 108px)*.5625))}.save{margin:16px 0}.download{padding:11px 14px}.caption{padding:10px 0 13px}.post{line-height:1.38;font-size:14px}.track img{width:39px;height:39px}.track{padding:7px 1px}.track small{font-size:11px;margin-top:0}h1{font-size:clamp(31px,3vw,42px);margin:6px 0 9px}.meta{padding-top:10px}
+}
+@media(min-width:821px) and (max-height:755px){
+  .track{padding:6px 1px}.save{margin:12px 0}.caption{padding:8px 0 11px}.meta{padding-top:8px}.shell{padding-top:14px;padding-bottom:13px}
+}
+@media(max-width:960px){:root{--pad:27px}main{gap:30px}.track{gap:12px}}
+@media(max-width:820px){
+ :root{--pad:18px}body{align-content:start}.shell{padding-top:16px;padding-bottom:36px;max-width:565px}header{padding-bottom:13px}.wordmark{font-size:19px;gap:7px}.emblem{width:28px}.series span{display:none}.clock{font-size:10px;gap:8px}.clock .format{display:none}
+ main{display:flex;flex-direction:column;gap:20px;align-items:stretch;padding-top:18px}.stage{width:100%;justify-items:center}.device{width:min(100%,calc((100svh - 185px)*.5625));min-width:min(100%,242px)}.side{width:100%;margin:auto}.mobile{display:flex;align-items:center;justify-content:space-between;gap:5px;width:min(100%,374px);margin:13px auto 0}.mobile button{font-size:13px;font-weight:550;display:flex;align-items:center;gap:4px;min-height:34px;padding:0 6px}.mobile small{color:var(--hot);font:500 12px var(--mono)}.save{margin:17px 0 20px}.caption{padding-top:11px}.post{font-size:15px}.download{padding:13px 12px;font-size:14px}h1{margin:7px 0 10px;font-size:clamp(30px,8.1vw,44px)}.controls-tip{display:none}.meta{justify-content:flex-end}.track img{width:48px;height:48px}.track{gap:11px}.track strong{font-size:15px}.track small{font-size:12px}
+}
+@media(max-width:350px){.download{padding:12px 9px;font-size:13px}.clock .size{display:none}.track small,.track .length{display:none}}
+@media(prefers-reduced-motion:no-preference){.toggle input:before,.track,.copy,.download,#starter span{transition:all .17s ease}}
+</style>
+</head>
+<body>
+<div class="shell">
+<header>
+<div class="series"><div class="wordmark"><svg class="emblem" viewBox="0 0 36 24" aria-hidden="true"><path d="M8 1h6L7 23H1zm10 0h6l-7 22h-6zm10 0h6l-7 22h-6z"/></svg>AISLE Studio</div><span>Nano robotics series</span></div>
+<div class="clock"><span>5 × 01:00</span><b class="size"></b><span class="size">9:16</span><b class="format"></b><span class="format">1080 × 1920</span></div>
+</header>
+<main>
+<figure class="stage" id="stage">
+<div class="device">
+<video id="film" preload="metadata" playsinline aria-label="Nano episode" src="masters/01-codex-got-hands.mp4" poster="stills/01-codex-got-hands.jpg" controls></video>
+<button type="button" id="starter" aria-label="Play episode"><span><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M3 2.5q0-1.25 1.5-.5l11 6.1q1.5.9 0 1.8l-11 6.1q-1.5.75-1.5-.5z" fill="currentColor"/></svg>Play episode</span></button>
+<p id="problem" role="alert" hidden>Extract the complete folder before opening this player. Keep the video files in the masters folder.</p>
+</div>
+<div class="mobile"><button type="button" id="prev"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg>Previous</button><small id="count"></small><button type="button" id="next">Next<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button></div>
+</figure>
+<section class="side" aria-label="Episodes and files">
+<div class="chapter-top"><strong id="eyebrow"></strong><label class="toggle">Play next<input type="checkbox" id="advance" checked></label></div>
+<h1 id="title" aria-live="polite"></h1>
+<div class="music"><svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M2 6v4m3-7v10m3-12v14m3-11v8m3-6v4"/></svg><span id="song"></span></div>
+<div class="save">
+<a class="download" id="mp4" target="_blank" rel="noopener"><svg width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M9 3H3v14h14v-6M8 12l9-9m-6 0h6v6"/></svg>Open video</a>
+<a class="download" id="jpg" target="_blank" rel="noopener"><svg width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><rect x="2" y="2" width="16" height="16" rx="2"/><circle cx="7" cy="7" r="1.4"/><path d="m2 15 5-4 3 2 4-5 4 5"/></svg>Open cover</a>
+</div>
+<div class="caption">
+<div class="caption-head"><span class="kicker">Post caption</span><button type="button" id="copy" class="copy"><svg width="15" height="15" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="6" y="6" width="11" height="12" rx="1.6"/><path d="M3 14H2V2h11v1"/></svg><span id="action" aria-live="polite">Copy caption</span></button></div>
+<div id="content"><p class="post" id="text"></p><p class="post" id="hashtags"></p></div>
+</div>
+<nav id="rail" aria-label="Play an episode"></nav>
+<div class="meta"><span class="controls-tip">↑ ↓ Select &nbsp; · &nbsp; Space Play or pause</span><a href="captions.md" target="_blank" rel="noopener">All captions</a></div>
+</section>
+</main>
+<noscript>Open an MP4 in masters to watch, and open captions.md for the post copy.</noscript>
+</div>
+<script>
+'use strict';
+const eps=/* EPISODES */;
+const el=id=>document.getElementById(id), film=el('film'),start=el('starter'),rail=el('rail');
+const num=n=>('0'+n).slice(-2), count=eps.length;
+let current=-1, timer=0, origin=null;
+const locate=()=>Math.min(count-1,Math.max(0,(Number(location.hash.slice(1))||1)-1|0));
+for (const [i,ep] of eps.entries()){
+ const b=document.createElement('button');b.type='button';b.className='track';
+ b.setAttribute('aria-label','Play '+ep.title);
+ b.innerHTML='<span class="num">'+num(i+1)+'</span><img alt="" src="'+ep.cover+'"><span><strong>'+ep.title+'</strong><small>'+ep.kind+'</small></span><span class="length">01:00</span>';
+ b.addEventListener('click',()=>{select(i,true);if(matchMedia('(max-width:820px)').matches)el('stage').scrollIntoView({block:'center'})});
+ rail.append(b);
+}
+function play(){
+ const when=current;
+ film.play().catch(err=>{if(when===current&&err.name!=='AbortError'){start.hidden=false;film.controls=false}});
+}
+function select(index,go,route=true){
+ const i=(index+count)%count;
+ if(i===current){if(go){if(film.ended)film.currentTime=0;play()}return}
+ const ep=eps[i];
+ film.pause();film.controls=false;
+ start.hidden=false;el('problem').hidden=true;
+ current=i;
+ document.documentElement.style.setProperty('--hot',ep.accent);
+ document.title=ep.title+' · AISLE Studio';
+ el('title').textContent=ep.title;
+ el('count').textContent=num(i+1)+' / '+num(count);
+ el('eyebrow').textContent='Episode '+num(i+1)+'  /  '+num(count);
+ el('song').textContent=ep.song+'   ·   '+ep.bpm+' BPM';
+ el('text').textContent=ep.text;el('hashtags').textContent=ep.tags;
+ clearTimeout(timer);el('action').textContent='Copy caption';
+ film.setAttribute('aria-label',ep.title+' with original electronic music and on-screen titles');
+ el('mp4').href=ep.video;el('jpg').href=ep.cover;
+ Array.from(rail.children).forEach((r,j)=>r.setAttribute('aria-current',String(i===j)));
+ film.poster=ep.cover;film.src=ep.video;film.load();
+ if(route){try{history.replaceState(null,'','#'+num(i+1))}catch(e){}}
+ if(go)play();
+}
+function step(dx){select(current+dx,!film.paused||film.ended)}
+start.addEventListener('click',play);
+el('mp4').addEventListener('click',()=>film.pause());
+film.addEventListener('play',()=>{film.controls=true;start.hidden=true;el('problem').hidden=true});
+film.addEventListener('error',()=>{if(film.error)el('problem').hidden=false});
+film.addEventListener('ended',()=>{if(el('advance').checked&&current<count-1)select(current+1,true);else{film.controls=false;start.hidden=false}});
+el('next').addEventListener('click',()=>step(1));el('prev').addEventListener('click',()=>step(-1));
+addEventListener('hashchange',()=>select(locate(),!film.paused,false));
+document.addEventListener('keydown',ev=>{
+ if(ev.metaKey||ev.shiftKey||ev.ctrlKey||ev.altKey||ev.target===film)return;
+ if(ev.code==='Space'&&(!ev.target.closest('button,a,input,textarea')||ev.target.closest('.track[aria-current=true]'))){ev.preventDefault();film.paused?play():film.pause()}
+ if(ev.key==='ArrowDown'||ev.key==='ArrowUp'){ev.preventDefault();step(ev.key==='ArrowDown'?1:-1)}
+});
+el('stage').addEventListener('touchstart',e=>{origin=e.touches.length===1?e.touches[0]:null},{passive:true});
+el('stage').addEventListener('touchend',e=>{if(!origin)return;const pt=e.changedTouches[0],dx=pt.clientX-origin.clientX,dy=pt.clientY-origin.clientY;origin=null;if(Math.abs(dx)>65&&Math.abs(dx)>2*Math.abs(dy))step(dx<0?1:-1)},{passive:true});
+el('copy').addEventListener('click',async()=>{
+ const ep=eps[current],data=ep.text+'\n\n'+ep.tags;
+ let ok=false;
+ try{await navigator.clipboard.writeText(data);ok=true}catch(error){
+ const t=document.createElement('textarea');t.value=data;t.style.cssText='position:fixed;left:-5000px;top:0';document.body.append(t);t.select();
+ try{ok=document.execCommand('copy')}catch(e){}t.remove();el('copy').focus();
+ }
+ if(!ok){const r=document.createRange();r.selectNodeContents(el('content'));const s=getSelection();s.removeAllRanges();s.addRange(r)}
+ el('action').textContent=ok?'Copied':'Selected for copying';clearTimeout(timer);
+ timer=setTimeout(()=>el('action').textContent='Copy caption',2400);
+});
+select(locate(),false,false);
+</script>
+</body>
+</html>

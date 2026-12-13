@@ -1,0 +1,4 @@
+interface:
+  display_name: "ADORA Nano Marketing"
+  short_description: "Reproduce the Nano robotics video series in Blender"
+  default_prompt: "Use $nano-marketing to walk me through a one-minute ADORA Nano robotics promo in Blender."

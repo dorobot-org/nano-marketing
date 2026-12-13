@@ -1,0 +1,10 @@
+# Keep the manifest and source checksums portable between platforms.
+* text=auto eol=lf
+*.blend binary
+*.stl binary
+*.npz binary
+*.ttf binary
+*.jpg binary
+*.png binary
+*.mp4 binary
+*.wav binary

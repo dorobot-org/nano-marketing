@@ -1,0 +1,4 @@
+interface:
+  display_name: "Nano Music"
+  short_description: "Score Nano shots and sync effects to robot motion"
+  default_prompt: "Use $nano-music to score the selected Nano cut and check its audio sync."

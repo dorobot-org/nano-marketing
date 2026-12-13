@@ -1,0 +1,14 @@
+# Machine-local Python, macOS and Blender state
+.DS_Store
+__pycache__/
+*.py[cod]
+*.blend[0-9]*
+/.venv/
+/.work/
+
+# Generated edits, render runs and archives
+/variants/
+/edits/
+/masters/
+/dist/
+/index.html

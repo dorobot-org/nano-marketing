@@ -1,0 +1,4 @@
+interface:
+  display_name: "Nano Storyboard"
+  short_description: "Plan the hook, timed shots and evidence for Nano"
+  default_prompt: "Use $nano-storyboard to draft a timed, evidence-backed script for a Nano robotics short."
